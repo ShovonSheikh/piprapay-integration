@@ -157,10 +157,9 @@ import { verifyPayment } from "@/lib/piprapay";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
-  const { pp_id, status } = body;
+  const { pp_id } = body;
 
   // Respond 200 immediately so PipraPay doesn't retry
-  // Then verify independently
   if (!pp_id) return NextResponse.json({ status: "error" }, { status: 400 });
 
   try {

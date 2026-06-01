@@ -1,11 +1,11 @@
 ---
 name: piprapay-integration
-description: Implement the PipraPay payment gateway on any website or web app. Use this skill whenever the user wants to integrate PipraPay payments, handle checkout redirects, verify transactions, process refunds, or set up PipraPay webhooks — regardless of the stack (Next.js, PHP, plain HTML/JS, Node.js, etc.). Trigger aggressively: if the user mentions "PipraPay", "payment gateway", "bKash checkout", "payment integration", or wants to add a "pay now" button that goes through PipraPay, use this skill immediately.
+description: Implements the PipraPay payment gateway for any web project. Use when the user wants to integrate PipraPay payments, handle checkout redirects, verify transactions server-side, process refunds, or set up PipraPay webhooks. Supports Next.js, Node.js/Express, PHP, and plain HTML/JS. Trigger on phrases like "PipraPay", "payment gateway", "bKash checkout", "payment integration", "pay now button", or any request to add, fix, or extend a PipraPay integration.
 ---
 
 # PipraPay Integration Skill
 
-PipraPay is a Bangladeshi payment gateway that supports bKash, Nagad, Rocket, and card payments. It works via a **redirect-based checkout model**: your server creates a payment session, receives a `pp_url`, and redirects the user there. After payment, the user is sent to your `return_url` and PipraPay calls your `webhook_url`.
+PipraPay is a Bangladeshi payment gateway supporting bKash, Nagad, Rocket, and card payments. It works via a **redirect-based checkout model**: your server creates a payment session, receives a `pp_url`, and redirects the user there. After payment, the user is sent to your `return_url` and PipraPay calls your `webhook_url`.
 
 ---
 
@@ -116,8 +116,7 @@ PipraPay POSTs a JSON payload to your `webhook_url` when a payment status change
   "status": "completed",
   "amount": "6",
   "transaction_id": "LSKDJCVNNVHG",
-  "metadata": { "order_id": "123" },
-  ...
+  "metadata": { "order_id": "123" }
 }
 ```
 
@@ -131,13 +130,28 @@ PipraPay POSTs a JSON payload to your `webhook_url` when a payment status change
 
 ## Implementation by Stack
 
-For stack-specific code, see `references/`:
-- **Next.js / React** → `references/nextjs.md`
-- **PHP** → `references/php.md`
+For stack-specific code, read only the file matching the user's stack from `references/`:
+
+- **Next.js / TypeScript** → `references/nextjs.md`
 - **Node.js (Express/Vanilla)** → `references/nodejs.md`
+- **PHP** → `references/php.md`
 - **Plain HTML + fetch** (frontend-only demo) → `references/html.md`
 
-Read only the file matching the user's stack.
+## Decision Tree
+
+```
+User wants to integrate PipraPay?
+├── What stack?
+│   ├── Next.js     → read references/nextjs.md
+│   ├── Node.js     → read references/nodejs.md
+│   ├── PHP         → read references/php.md
+│   └── HTML/JS     → read references/html.md
+└── What action?
+    ├── Create checkout  → POST /checkout/redirect
+    ├── Verify payment   → POST /verify-payment (always server-side)
+    ├── Handle webhook   → POST /verify-payment inside handler
+    └── Refund           → POST /refund-payment
+```
 
 ---
 

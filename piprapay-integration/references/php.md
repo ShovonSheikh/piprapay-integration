@@ -61,7 +61,6 @@ function piprapay_refund(string $pp_id): array {
 require 'piprapay.php';
 session_start();
 
-// Get order info (from POST, session, or DB)
 $order_id  = $_POST['order_id'] ?? '1';
 $amount    = $_POST['amount']   ?? '100';
 $full_name = $_POST['full_name'];
@@ -84,7 +83,6 @@ if ($result['ok']) {
     $pp_url = $result['data']['pp_url'];
 
     // Save to DB: UPDATE orders SET pp_id='$pp_id' WHERE id='$order_id'
-    // e.g. $pdo->prepare(...)->execute([$pp_id, $order_id]);
 
     header('Location: ' . $pp_url);
     exit;
@@ -101,7 +99,6 @@ if ($result['ok']) {
 <?php
 require 'piprapay.php';
 
-// PipraPay may append ?pp_id=... to the return URL
 $pp_id = $_GET['pp_id'] ?? null;
 
 if (!$pp_id) {
