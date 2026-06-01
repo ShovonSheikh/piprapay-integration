@@ -1,5 +1,5 @@
 ---
-name: piprapay
+name: piprapay-integration
 description: Implement the PipraPay payment gateway on any website or web app. Use this skill whenever the user wants to integrate PipraPay payments, handle checkout redirects, verify transactions, process refunds, or set up PipraPay webhooks — regardless of the stack (Next.js, PHP, plain HTML/JS, Node.js, etc.). Trigger aggressively: if the user mentions "PipraPay", "payment gateway", "bKash checkout", "payment integration", or wants to add a "pay now" button that goes through PipraPay, use this skill immediately.
 ---
 
